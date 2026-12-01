@@ -1,0 +1,53 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="Utilities for working with hyper."><title>hyper_util - Rust</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../static.files/rustdoc-1e18a8e7.css"><meta name="rustdoc-vars" data-root-path="../" data-static-root-path="../static.files/" data-current-crate="hyper_util" data-themes="" data-resource-suffix="" data-rustdoc-version="1.102.0-nightly (75a3786af 2026-11-30)" data-channel="nightly" data-search-js="search-085293d4.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-9b351432.js" ><script src="../static.files/storage-41dd4d93.js"></script><script defer src="../crates.js"></script><script defer src="../static.files/main-419f3a3f.js"></script><noscript><link rel="stylesheet" href="../static.files/noscript-101b5a15.css"></noscript><link rel="alternate icon" type="image/png" href="../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../static.files/favicon-044be391.svg"></head><body class="rustdoc mod crate"><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><rustdoc-topbar><h2><a href="#">Crate hyper_util</a></h2></rustdoc-topbar><nav class="sidebar"><div class="sidebar-crate"><h2><a href="../hyper_util/index.html">hyper_<wbr>util</a><span class="version">0.1.21</span></h2></div><div class="sidebar-elems"><ul class="block"><li><a id="all-types" href="all.html">All Items</a></li></ul><section id="rustdoc-toc"><h3><a href="#">Sections</a></h3><ul class="block top-toc"><li><a href="#feature-flags" title="Feature flags">Feature flags</a></li></ul><h3><a href="#modules">Crate Items</a></h3><ul class="block"><li><a href="#modules" title="Modules">Modules</a></li></ul></section><div id="rustdoc-modnav"></div></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><div class="width-limiter"><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><h1>Crate <span>hyper_<wbr>util</span>&nbsp;<button id="copy-path" title="Copy item path to clipboard">Copy item path</button></h1><rustdoc-toolbar></rustdoc-toolbar><span class="sub-heading"><a class="src" href="../src/hyper_util/lib.rs.html#1-68">Source</a> </span></div><details class="toggle top-doc" open><summary class="hideme"><span>Expand description</span></summary><div class="docblock"><p>Utilities for working with hyper.</p>
+<p>This crate is less-stable than <a href="https://docs.rs/hyper"><code>hyper</code></a>. However,
+does respect Rust’s semantic version regarding breaking changes.</p>
+<h2 id="feature-flags"><a class="doc-anchor" href="#feature-flags">§</a>Feature flags</h2>
+<p><code>hyper-util</code> relies on feature flags to allow dependents to opt into
+building particular components. None of these feature flags are enabled by
+default. You may use the <code>full</code> feature flag to enable all of the standard
+features.</p>
+<p>Note that the <code>full</code> feature flag may introduce superfluous dependencies.
+You may improve compilation times by enabling the individual features that
+you need.</p>
+<p><strong>Client features</strong></p>
+<ul>
+<li><code>client</code>: Enable <a href="client/index.html" title="mod hyper_util::client"><code>client</code></a> interfaces.</li>
+<li><code>client-legacy</code>: Enable the legacy
+<a href="client/legacy/struct.Client.html" title="struct hyper_util::client::legacy::Client"><code>Client</code></a> implementation.</li>
+<li><code>client-pool</code>: Enable [<code>client::pool</code>]. This submodule contains
+interfaces for constructing connection pools.</li>
+<li><code>client-proxy</code>: Enable <a href="client/proxy/index.html" title="mod hyper_util::client::proxy"><code>client::proxy</code></a>.</li>
+<li><code>client-proxy-system</code>: Enable platform-specific system proxy support.</li>
+</ul>
+<p><strong>Server features</strong></p>
+<ul>
+<li><code>server</code>: Enable <a href="server/index.html" title="mod hyper_util::server"><code>server</code></a> interfaces.</li>
+<li><code>server-auto</code>: Enable automatic HTTP version.</li>
+<li><code>server-graceful</code>: Enable [<code>server::graceful</code>] interfaces for gracefully
+shutting down a server. See the module-level documentation of
+[<code>server::graceful</code>] for more information.</li>
+</ul>
+<p><strong>Other features</strong></p>
+<ul>
+<li><code>service</code>: Enable <a href="service/index.html" title="mod hyper_util::service"><code>service</code></a> interfaces for compatibility with tower’s
+<a href="../tower_service/trait.Service.html" title="trait tower_service::Service"><code>Service</code></a>. See the module-level documentation
+of <a href="service/index.html" title="mod hyper_util::service"><code>service</code></a> for more information.</li>
+<li><code>http1</code>: Enable HTTP/1 support.</li>
+<li><code>http2</code>: Enable HTTP/2 support.</li>
+<li><code>tokio</code>: Enable <a href="rt/tokio/index.html" title="mod hyper_util::rt::tokio"><code>rt::tokio</code></a> runtime components to integrate with
+<a href="../tokio/index.html" title="mod tokio"><code>tokio</code></a>. See the module-level documentation of <a href="rt/tokio/index.html" title="mod hyper_util::rt::tokio"><code>rt::tokio</code></a> for more
+information.</li>
+<li><code>tracing</code>: Enable [<code>rt::tracing</code>] runtime components to integrate with
+<a href="../tracing/index.html" title="mod tracing"><code>tracing</code></a>. See the module-level documentation of [<code>rt::tracing</code>] for
+more information.</li>
+<li><code>rt-tracing-exec-force</code>: A temporary compatibility opt-in feature to
+facilitate migrating telemetry from v0.1.20. If set,
+<a href="rt/tokio/struct.TokioExecutor.html" title="struct hyper_util::rt::tokio::TokioExecutor"><code>rt::tokio::TokioExecutor&lt;I&gt;</code></a> will continue to propagate the current
+<a href="../tracing/span/struct.Span.html" title="struct tracing::span::Span"><code>tracing::Span</code></a> to spawned tasks. This may be removed in a future
+release. Note that this feature is <strong>not</strong> included in the <code>full</code>
+feature set, and must be explicitly enabled. See
+<a href="https://github.com/hyperium/hyper-util/pull/322">#322</a> and
+<a href="https://github.com/hyperium/hyper-util/pull/323">#323</a> for more
+information.</li>
+</ul>
+</div></details><h2 id="modules" class="section-header">Modules<a href="#modules" class="anchor">§</a></h2><dl class="item-table"><dt><a class="mod" href="client/index.html" title="mod hyper_util::client">client</a></dt><dd>HTTP client utilities</dd><dt><a class="mod" href="rt/index.html" title="mod hyper_util::rt">rt</a></dt><dd>Runtime utilities</dd><dt><a class="mod" href="server/index.html" title="mod hyper_util::server">server</a></dt><dd>Server utilities.</dd><dt><a class="mod" href="service/index.html" title="mod hyper_util::service">service</a></dt><dd>Service utilities.</dd></dl></section></div></main></body></html>
