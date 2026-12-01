@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.41.0 (06.09.2026)
+## 0.41.0 (01.12.2026)
 
 - Updated dependencies:
   - tgbot: 0.49
